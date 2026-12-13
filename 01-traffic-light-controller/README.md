@@ -14,8 +14,8 @@ Build a microcontroller-controlled LED prototype that simulates traffic signals 
 The original lab report documents both directional cycles. Timing accuracy and LED wiring issues were addressed through testing and adjustments.
 
 ## Result
-Successfully demonstrated the programmed traffic signal sequences on a laboratory prototype.
+Successfully demonstrated the programmed traffic signal sequences on a laboratory prototype. Each direction used a documented 10-second green interval and 3-second steady yellow interval followed by two blinks.
 
 **Skills:** Embedded C, GPIO, circuit assembly, timing control, functional testing and debugging.
 
-**Scope:** Educational prototype; not a field-deployed traffic controller. This summary is adapted from my 2025 lab report. Original code and photographs are not yet published.
+**Scope:** Educational prototype; not a field-deployed traffic controller. This summary is adapted from my 2025 lab report. [Original hardware photographs](../academic-project-gallery.jpg) are available in the project gallery. Full source code is not currently published.
