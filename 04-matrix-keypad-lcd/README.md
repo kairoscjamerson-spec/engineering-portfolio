@@ -8,7 +8,7 @@ Interface a 4×4 matrix keypad and a 16×2 character LCD with a TI Tiva LaunchPa
 ## Implementation
 - Scanned keypad rows and columns through GPIO.
 - Used a character lookup table to decode keypresses.
-- Updated the LCD with numeric input and implemented special-key functions.
+- Updated the LCD with numeric input and implemented special-key functions: `*` multiplies the value by 100 and `#` resets it to zero.
 - Used input state tracking to avoid unintended repeated keypresses.
 
 ## Testing and troubleshooting
@@ -19,4 +19,4 @@ Demonstrated keypad decoding, real-time numeric display and special-key response
 
 **Skills:** Embedded C, GPIO, matrix scanning, LCD interfacing, lookup tables, input handling and hardware/software debugging.
 
-**Scope:** Educational laboratory prototype. This summary is adapted from my 2025 lab report. Original code and photographs are not yet published.
+**Scope:** Educational laboratory prototype. This summary is adapted from my 2025 lab report. [Original hardware photographs](../academic-project-gallery.jpg) are available in the project gallery. Full source code is not currently published.
