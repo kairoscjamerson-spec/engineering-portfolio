@@ -15,6 +15,10 @@ This portfolio documents selected academic projects completed at California Stat
 
 Each project includes its objective, implementation, troubleshooting and documented results.
 
+## Academic project photographs
+
+![Original circuit photographs from four 2025 academic projects](academic-project-gallery.jpg)
+
 ## Technical foundation
 
 - Embedded C, TI Tiva microcontrollers and register-level GPIO
