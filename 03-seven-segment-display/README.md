@@ -11,11 +11,16 @@ Interface a single-digit seven-segment display with a TI Tiva LaunchPad and impl
 - Used edge detection to distinguish individual button presses.
 
 ## Testing and troubleshooting
-Corrected segment mapping issues by checking bitmask patterns. Addressed switch debouncing with a 20 ms delay.
+Corrected segment mapping issues by checking bitmask patterns. Used a nominal 20 ms polling delay; debounce effectiveness remains unverified.
 
 ## Result
 Successfully demonstrated hexadecimal display, counting and reset functions.
 
 **Skills:** Embedded C, GPIO, bitwise operations, lookup tables, display interfacing and debugging.
 
-**Scope:** Educational laboratory prototype. This summary is adapted from my 2025 lab report. [Original hardware photographs](../academic-project-gallery.jpg) are available in the project gallery. Full source code is not currently published.
+**Scope:** Educational laboratory prototype. This summary is adapted from my 2025 lab report. [Original hardware photographs](../academic-project-gallery.jpg) are available in the project gallery. Reviewed application source: [`src/main.c`](src/main.c).
+
+## Firmware revision — December 13, 2026
+Updated three comments to clarify the hexadecimal lookup table, reset and increment operations. Executable logic is preserved. Static review confirms the counter stays within the lookup table range and the decimal point remains off. No new compilation or hardware testing was performed.
+
+Target: TM4C1294NCPDT. Course-provided starter material and external headers (TM4C1294NCPDT.h and MyDefines.h) are required; this is not a standalone build package.
