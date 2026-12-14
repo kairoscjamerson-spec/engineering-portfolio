@@ -20,3 +20,6 @@ Demonstrated keypad decoding, real-time numeric display and special-key response
 **Skills:** Embedded C, GPIO, matrix scanning, LCD interfacing, lookup tables, input handling and hardware/software debugging.
 
 **Scope:** Educational laboratory prototype. This summary is adapted from my 2025 lab report. [Original hardware photographs](../academic-project-gallery.jpg) are available in the project gallery. Full source code is not currently published.
+
+## Firmware review — December 13, 2026
+Reviewed the application source and corrected the pin assignment documentation. The four keypad columns use active-low inputs with internal pull-ups; rows are driven low individually during scanning. The application suppresses repeated held keys and uses a uint16_t numerical accumulator, which can wrap when input exceeds 65,535. Multi-key behavior and timing remain unverified. No executable changes or new hardware tests were performed. Source depends on course-provided MyDefines.h and ez1294.h and the device header.
