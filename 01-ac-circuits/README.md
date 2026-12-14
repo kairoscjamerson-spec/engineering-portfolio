@@ -7,6 +7,13 @@
 ## Objective
 Investigate AC waveforms, frequency, RMS voltage and component reactance using an oscilloscope and function generator.
 
+## Project documents
+- [Revised technical report — Revision 01](Lab07_Revision01_Serif.pdf)
+- [Original laboratory report — 2025](Lab07_Original_2025.pdf)
+
+## Experimental results
+![Inductive and capacitive reactance versus frequency](reactance_serif.png)
+
 ## Technical findings
 - Frequency measurements differed from nominal settings by 4.31–7.41%.
 - Inductive reactance increased with frequency.
@@ -15,6 +22,3 @@ Investigate AC waveforms, frequency, RMS voltage and component reactance using a
 
 ## Skills demonstrated
 AC circuit analysis, oscilloscope measurements, calculation verification, technical documentation and experimental error analysis.
-
-## Documents
-The original laboratory report and revised technical report are pending upload.
