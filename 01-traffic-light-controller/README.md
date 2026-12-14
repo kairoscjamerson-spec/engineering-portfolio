@@ -28,3 +28,6 @@ Successfully demonstrated the programmed traffic signal sequences on a laborator
 The application targets the TM4C1294NCPDT and uses course-provided starter material. This is a partial source release: the device header, MyDefines.h, TrafficLED.h and associated function implementations are required to build it and are not included in this release.
 
 Future improvement: evaluate hardware-timer-based delays and verify timing on the bench.
+
+### Supporting source review
+The original TrafficLED.c and TrafficLED.h were reviewed against the application sequence. Each direction has a nominal 10-second green, 3-second steady yellow, two 500 ms on/off yellow blinks, and a 1-second all-red interval. The nominal complete cycle is 32 seconds. No functional changes were identified as necessary in the supporting functions during static review. Supporting files remain unpublished pending confirmation of redistribution permissions.
