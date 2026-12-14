@@ -52,7 +52,8 @@ Transportation Workforce Institute / Los Angeles Trade-Technical College; Hayden
 ## Independent projects
 
 - [Digital Clock — PCB Assembly](10-digital-clock-assembly/) — surface-mount and through-hole soldering, commercial kit assembly.
-- FM radio receiver and 7-in-1 electronic game kit — documentation pending.
+- [FM Radio Receiver — Electronics Assembly](11-fm-radio-receiver/) — LCD, LED indicators, antenna and completed hardware integration.
+- 7-in-1 electronic game kit — documentation pending.
 
 ## About this portfolio
 
