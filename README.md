@@ -26,6 +26,12 @@ This portfolio documents selected academic projects completed at California Stat
 
 Each case study identifies its academic scope, documented work, and relevant limitations. The additional digital electronics entries are drawn from 2023 laboratory reports; no new hardware measurements are claimed.
 
+### AC circuits and instrumentation
+
+| Project | Technical focus |
+| --- | --- |
+| [AC Circuit Analysis and Experimental Verification](01-ac-circuits/) | Oscilloscope, RMS, frequency, reactance and technical revision |
+
 ## Academic project photographs
 
 ![Original circuit photographs from four 2025 academic projects](academic-project-gallery.jpg)
@@ -45,7 +51,8 @@ Transportation Workforce Institute / Los Angeles Trade-Technical College; Hayden
 
 ## Independent projects
 
-FM radio receiver, digital clock and temperature display, and 7-in-1 electronic game kit. Detailed documentation and new builds will be added as they are prepared.
+- [Digital Clock — PCB Assembly](10-digital-clock-assembly/) — surface-mount and through-hole soldering, commercial kit assembly.
+- FM radio receiver and 7-in-1 electronic game kit — documentation pending.
 
 ## About this portfolio
 
