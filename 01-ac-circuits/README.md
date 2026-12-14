@@ -1,0 +1,20 @@
+# AC Circuit Analysis and Experimental Verification
+
+**Author:** Kairos Jamerson  
+**Original experiment:** March 19, 2025  
+**Technical revision:** December 13, 2026
+
+## Objective
+Investigate AC waveforms, frequency, RMS voltage and component reactance using an oscilloscope and function generator.
+
+## Technical findings
+- Frequency measurements differed from nominal settings by 4.31–7.41%.
+- Inductive reactance increased with frequency.
+- Capacitive reactance increased between 550 Hz and 3 kHz before decreasing at higher frequencies. The cause remains unresolved.
+- The revision corrects a rounding discrepancy at 5 kHz and a transcription error at 20 kHz while preserving original measurements.
+
+## Skills demonstrated
+AC circuit analysis, oscilloscope measurements, calculation verification, technical documentation and experimental error analysis.
+
+## Documents
+The original laboratory report and revised technical report are pending upload.
