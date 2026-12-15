@@ -3,13 +3,13 @@
 > **Portfolio documentation: Kairos C. Jamerson | © 2026 in original contributions.** All rights reserved in original contributions; manufacturer documentation, course examples, commercial kit designs and other third-party material retain their respective rights. See the [portfolio ownership notice](../README.md).
 
 **Notebook started:** December 14, 2026  
-**Log revision:** 01 — December 15, 2026  
+**Log revision:** 02 — December 15, 2026  
 **Platform:** KEYESTUDIO KS0530 Arduino solar tracking kit  
 **Status:** Foundational lesson review and independent control-design exercises in progress
 
 ## Purpose and evidence
 
-This log consolidates handwritten notebook entries dated December 14, the subsequent tutoring/design session, and a technical review of those entries. The notebook records predictions, explanations, questions, calculations and a conceptual power-system sketch. It is evidence of study and developing design reasoning, not a verified bench-test report. The kit lessons are manufacturer-provided examples; the independent project concerns developing and validating original tracking logic rather than reproducing the supplied final program. No completed firmware, confirmed hardware measurements, or successful integrated tracking demonstration is claimed.
+This log documents my engineering notebook entries from December 14, my subsequent control-design exercises, and a technical review of my initial reasoning. I recorded predictions, explanations, questions, calculations and a conceptual power-system sketch. These entries document my study and design development, not verified bench-test results. I am using the manufacturer-provided lessons as a foundation for developing and validating my own tracking logic rather than reproducing the supplied final program. I have not yet completed the firmware, confirmed hardware measurements, or demonstrated integrated tracking.
 
 ## December 14 — Foundational experiments and lesson review
 
@@ -28,39 +28,39 @@ This log consolidates handwritten notebook entries dated December 14, the subseq
 
 ### 1 — Timing calculations
 
-The notebook lists a nominal blink cycle of two seconds, a frequency of 0.5 Hz and a duty cycle of 50%. These values are internally consistent for a one-second on interval and a one-second off interval:
+I recorded a nominal blink cycle of two seconds, a frequency of 0.5 Hz and a duty cycle of 50%. These values are internally consistent for a one-second on interval and a one-second off interval:
 
 - Period: T = t_on + t_off = 2 s
 - Frequency: f = 1 / T = 0.5 Hz
 - Duty cycle: D = (t_on / T) × 100 = 50%
 
-These are calculated values, not instrument readings. The notebook's HIGH = on and LOW = off description is appropriate for an active-high LED circuit, but output polarity depends on wiring.
+These are calculated values, not instrument readings. My initial HIGH = on and LOW = off description is appropriate for an active-high LED circuit, but output polarity depends on wiring.
 
 ### 2 — Incremental PWM and loop reasoning
 
-The notebook analyzes a for-loop beginning at zero, testing whether the value is less than 255, and incrementing by one each iteration. Its intended use is an LED brightness ramp. The original notes reverse the inequality in their written explanation; the correction is recorded below.
+I analyzed a for-loop beginning at zero, testing whether the value is less than 255, and incrementing by one each iteration. Its intended use is an LED brightness ramp. My initial written explanation reversed the inequality; the technical review below records the correction.
 
 On a typical Arduino Uno PWM-capable pin, analogWrite accepts an 8-bit duty-cycle command (0–255). A gradual change in that command changes the average delivered output; the pin is still switching digitally rather than generating a continuously variable DC voltage. A delay between updates changes the ramp's speed, not necessarily the PWM carrier frequency.
 
 ### 3 — Button logic
 
-The notebook predicts a pressed button producing a zero and then controlling an LED. This introduces the distinction between an input's electrical logic level and the output action chosen in firmware. An active-low button can be read as LOW when pressed, while the program may turn an active-high LED on by writing HIGH to its separate output pin. Actual polarity must be checked against the module and circuit.
+I predicted that a pressed button would produce a zero and then control an LED. This introduces the distinction between an input's electrical logic level and the output action chosen in firmware. An active-low button can be read as LOW when pressed, while the program may turn an active-high LED on by writing HIGH to its separate output pin. Actual polarity must be checked against the module and circuit.
 
 ### 4 — Buzzer and software timing
 
-The notebook explains a named buzzer pin, using a preprocessor definition to associate it with D6, and configuring that pin as an output. It includes the example calls tone(buzzer, 262) and delay(250), then a handwritten correction recognizing that the tone parameter changes pitch rather than volume. The 262 Hz command is a frequency; 250 ms is 0.25 s. Musical note sequences illustrate the relationship between frequency, duration and output control.
+I documented a named buzzer pin, using a preprocessor definition to associate it with D6, and configuring that pin as an output. I recorded the example calls tone(buzzer, 262) and delay(250), then corrected my notes to distinguish pitch from volume. The 262 Hz command is a frequency; 250 ms is 0.25 s. Musical note sequences illustrate the relationship between frequency, duration and output control.
 
 ### 5 — LCD interface
 
-The notebook records LiquidCrystal_I2C.h, lcd.print(), and lcd.setCursor(0,0) / lcd.setCursor(0,1). In the referenced 1602 display example, the first cursor coordinate is the column and the second is the row; the two commands target the first column of the first and second rows. I2C provides a serial communication interface to the display module. The specific library is used by this example; not every LCD requires it.
+I recorded LiquidCrystal_I2C.h, lcd.print(), and lcd.setCursor(0,0) / lcd.setCursor(0,1). In the referenced 1602 display example, the first cursor coordinate is the column and the second is the row; the two commands target the first column of the first and second rows. I2C provides a serial communication interface to the display module. The specific library is used by this example; not every LCD requires it.
 
 ### 6–8 — Light and environmental sensors
 
-Lesson 6 introduces a photosensitive input and a programmed LED response to darkness. Lesson 7 introduces temperature and relative humidity (DHT11). Lesson 8 is the BH1750 digital light-intensity module, identified by checking the kit documentation; the notebook initially expressed uncertainty about this part. The BH1750 reports ambient light intensity in lux over I2C. It does not dim an LCD by itself; firmware could use its readings to control a separate brightness output if supported. The four directional light sensors and the ambient-light intensity module should not be treated as interchangeable without checking the hardware interfaces.
+Lesson 6 introduces a photosensitive input and a programmed LED response to darkness. Lesson 7 introduces temperature and relative humidity (DHT11). I initially had difficulty identifying the purpose of the Lesson 8 module. A review of the kit documentation identifies it as the BH1750 digital light-intensity module. The BH1750 reports ambient light intensity in lux over I2C. It does not dim an LCD by itself; firmware could use its readings to control a separate brightness output if supported. The four directional light sensors and the ambient-light intensity module should not be treated as interchangeable without checking the hardware interfaces.
 
 ### 9 — Servo control
 
-The notebook sketches the following nominal angle/pulse-width relationship from the kit lesson:
+I sketched the following nominal angle/pulse-width relationship from the kit lesson:
 
 | Commanded angle | Illustrative pulse width |
 | --- | ---: |
@@ -70,11 +70,11 @@ The notebook sketches the following nominal angle/pulse-width relationship from 
 | 135° | 2.0 ms |
 | 180° | 2.5 ms |
 
-The notebook also annotates servopulse(servoPin, 0) as a zero-degree command: the first argument identifies the signal pin, and the second requests the target angle in the kit's helper-function example. This is a lesson-specific function, not a universal Arduino built-in. The nominal pulse repetition period in the kit lesson is approximately 20 ms. Neither the physical angle nor the safe endpoint pulse widths have been measured; the installed mechanism may have a narrower safe operating range.
+I also annotated servopulse(servoPin, 0) as a zero-degree command: the first argument identifies the signal pin, and the second requests the target angle in the kit's helper-function example. This is a lesson-specific function, not a universal Arduino built-in. The nominal pulse repetition period in the kit lesson is approximately 20 ms. Neither the physical angle nor the safe endpoint pulse widths have been measured; the installed mechanism may have a narrower safe operating range.
 
 ### 10 — Power-system concept
 
-The notebook correctly distinguishes a solar panel from energy storage and sketches an energy path involving the panel, charge module, rechargeable cell and separate phone charging module. The following conceptual diagram restates the sketch, not an as-built wiring schematic:
+I distinguished a solar panel from energy storage and sketched an energy path involving the panel, charge module, rechargeable cell and separate phone charging module. The following conceptual diagram represents that sketch, not an as-built wiring schematic:
 
 ```mermaid
 flowchart LR
@@ -87,20 +87,20 @@ flowchart LR
     C --> H[Tracker power output]
 ```
 
-The kit describes a nominal 3.7 V rechargeable 18650 cell, a charging module with solar or Micro USB input, and a separate regulated phone-output boost module. Its phone-charging demonstration is specified for compatible Android devices, not iOS, and is not intended as a regular phone power supply. The notebook's general claim that battery voltage must exceed device voltage is incomplete: a boost converter can raise voltage and a charging circuit must regulate voltage and current to the battery's requirements. No battery charging, solar output, phone charging or load measurements have been verified. A compatible cell, correct polarity, suitable protection and adherence to the manufacturer instructions are required before energizing the system.
+The kit describes a nominal 3.7 V rechargeable 18650 cell, a charging module with solar or Micro USB input, and a separate regulated phone-output boost module. Its phone-charging demonstration is specified for compatible Android devices, not iOS, and is not intended as a regular phone power supply. My initial assumption that battery voltage must exceed device voltage requires qualification: a boost converter can raise voltage and a charging circuit must regulate voltage and current to the battery's requirements. I have not yet verified battery charging, solar output, phone charging or load measurements. A compatible cell, correct polarity, suitable protection and adherence to the manufacturer instructions are required before energizing the system.
 
 ## December 15 — Independent control design
 
 ### Sensor comparison and axis separation
 
-- Initially reasoned about four corner sensors by combining readings on opposing sides.
-- Identified that horizontal and vertical decisions should be independent: each axis compares the relevant opposing inputs and can hold or move without requiring the other axis to move.
-- Revised the model to reflect the recorded hardware's left/right/front/back sensor arrangement rather than assuming four diagonal corner sensors.
-- Explored increasing or decreasing the servo's stored position in small steps, based on the sign of the light imbalance.
-- Worked on a conceptual lower position limit and considered 0–180° as provisional horizontal bounds. These are mathematical design limits, not confirmed mechanical travel limits.
-- Began reasoning about a deadband around the balance point so small sensor differences do not cause constant movement.
+- I initially reasoned about four corner sensors by combining readings on opposing sides.
+- I identified that horizontal and vertical decisions should be independent: each axis compares the relevant opposing inputs and can hold or move without requiring the other axis to move.
+- I revised the model to reflect the recorded hardware's left/right/front/back sensor arrangement rather than assuming four diagonal corner sensors.
+- I explored increasing or decreasing the servo's stored position in small steps, based on the sign of the light imbalance.
+- I worked on a conceptual lower position limit and considered 0–180° as provisional horizontal bounds. These are mathematical design limits, not confirmed mechanical travel limits.
+- I began reasoning about a deadband around the balance point so small sensor differences do not cause constant movement.
 
-Recorded (not bench-verified) interface:
+My recorded interface assignments (not bench-verified):
 
 | Input or output | Pin | Candidate startup angle |
 | --- | --- | --- |
@@ -111,30 +111,30 @@ Recorded (not bench-verified) interface:
 | Lower servo | D9 | 90° |
 | Upper servo | D10 | 10° |
 
-Direction convention, sensor polarity, actual wiring and safe mechanical bounds remain open verification items. No final sensor-reading code or integrated controller is claimed.
+Direction convention, sensor polarity, actual wiring and safe mechanical bounds remain open verification items. I have not finalized the sensor-reading code or integrated controller.
 
-### Current stopping point — deadband exercise
+### Current development stage — deadband decision logic
 
-A preliminary tolerance of 20 ADC counts has been proposed. Starting from a conceptual horizontal servo position of 90°, determine whether each pair calls for increasing the position, decreasing it, or holding it. Movement is considered only when the absolute difference exceeds 20; the correct physical movement sign must be verified independently.
+I am evaluating a preliminary tolerance of 20 ADC counts. My next design task is to determine whether each input pair should increase, decrease or hold a conceptual horizontal servo position of 90°. Movement is considered only when the absolute difference exceeds 20; I still need to verify the correct physical movement direction.
 
-| Case | East reading | West reading | Learner decision |
+| Case | East reading | West reading | Design decision |
 | --- | ---: | ---: | --- |
 | A | 510 | 500 | Pending |
 | B | 540 | 500 | Pending |
 | C | 480 | 520 | Pending |
 | D | 520 | 500 | Pending |
 
-This exercise is deliberately left unsolved so that the learner can continue reasoning independently. The numbers are hypothetical inputs, not measured ADC values.
+These cases are pending analysis. The numbers are hypothetical inputs, not measured ADC values.
 
-## Technical review — corrections to the original notebook
+## Technical review and design revisions
 
-These are retrospective clarifications, not claims that the learner has already demonstrated mastery of the corrected concepts.
+The following retrospective technical review distinguishes my initial assumptions from the corrected explanations. I will revisit these concepts through independent reasoning and hardware validation.
 
-| Original idea or uncertainty | Technical clarification |
+| My initial idea or uncertainty | Technical clarification |
 | --- | --- |
 | Loop condition described as zero being greater than 255 | The written condition value < 255 means the loop continues while the value is below 255; with an integer starting at zero and incrementing by one, the body executes for 0–254, not 255. |
 | All written code goes through pin D6 | Only operations targeting D6 affect that pin; the CPU executes the program separately from the GPIO peripheral. |
-| Tone parameter controls volume | tone's frequency parameter specifies pitch in hertz, not volume; the notebook later recognizes this distinction. |
+| Tone parameter controls volume | tone's frequency parameter specifies pitch in hertz, not volume; I later recognized this distinction in my notes. |
 | delay keeps executing the previous line | delay blocks normal foreground progression for the specified time; an already configured output or hardware/interrupt-driven tone can continue without re-executing the previous instruction. |
 | A photosensitive sensor is like a miniature solar panel | A photosensor detects incident light through an electrical response; a photovoltaic panel is designed to deliver electrical power. The LED behavior is determined by the sensing circuit and firmware. |
 | Lesson 8 possibly controls LCD brightness | The BH1750 measures ambient light; an LCD displays data and requires a separate control mechanism to change its brightness. |
@@ -155,10 +155,10 @@ These are retrospective clarifications, not claims that the learner has already 
 
 ## References and attribution
 
-- Primary evidence: Kairos C. Jamerson's handwritten Project 001 notebook, entries dated December 14, 2026, and December 15 tutoring/design exercises. Original notebook photographs are retained privately; this entry summarizes them.
+- Primary evidence: My handwritten Project 001 engineering notebook, entries dated December 14, 2026, and my December 15 control-design exercises. I retain the original notebook photographs privately; this entry summarizes them.
 - [KEYESTUDIO KS0530 official lesson index](https://docs.keyestudio.com/projects/KS0530/en/latest/index.html) — component lesson context and identification of DHT11/BH1750.
 - [Lesson 9: Servo motor](https://docs.keyestudio.com/projects/KS0530/en/latest/lessons/16_Lesson_9_Servo_Motor.html) — nominal pulse control reference.
 - [Lesson 10: Charging principle](https://docs.keyestudio.com/projects/KS0530/en/latest/lessons/17_Lesson_10_Charging_Principle.html) — kit power-system reference and limitations.
 - Technical corrections in this entry are review notes; manufacturer sample code is not republished.
 
-**Next session:** Continue from the deadband exercise; do not advance to integrated firmware or claim hardware validation before the corresponding work is performed.
+**Next milestone:** Complete my deadband decision logic, then proceed to firmware implementation and hardware validation.
