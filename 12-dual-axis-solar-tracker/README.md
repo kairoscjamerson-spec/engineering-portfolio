@@ -16,7 +16,7 @@ Independent development of tracking firmware using the KEYESTUDIO KS0530 DIY sol
 
 ## Development record — December 14–15, 2026
 
-[Read the complete development log, Revision 01](DEVELOPMENT_LOG.md) — handwritten lesson notes, timing calculations, component interfaces, solar charging concept, retrospective technical corrections, independent control-design exercises and pending validation. Lessons 1–10 were reviewed; practical bench results are not yet verified.
+[Read the complete development log, Revision 02](DEVELOPMENT_LOG.md) — handwritten lesson notes, timing calculations, component interfaces, solar charging concept, retrospective technical corrections, independent control-design exercises and pending validation. Lessons 1–10 were reviewed; practical bench results are not yet verified.
 
 ## Development progress — December 15, 2026
 The design exercises completed to date explored comparing opposing light readings, separating the two control axes, incrementing or decrementing servo position according to the direction of the imbalance, and constraining a conceptual horizontal position to 0–180 degrees.
