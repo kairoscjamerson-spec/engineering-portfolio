@@ -5,7 +5,7 @@
 **Status:** In development | **Development log:** December 15, 2026
 
 ## Overview
-Independent development of tracking firmware using the KEYESTUDIO DIY solar tracking kit as a hardware platform. The objective is to use four light-sensor inputs and two servo motors to orient the tracker toward stronger illumination. This is a commercial hardware kit; the independent work concerns the control logic and its eventual implementation and validation, not original circuit-board design.
+Independent development of tracking firmware using the KEYESTUDIO KS0530 DIY solar tracking kit as a hardware platform. The objective is to use four light-sensor inputs and two servo motors to orient the tracker toward stronger illumination. This is a commercial hardware kit; the independent work concerns the control logic and its eventual implementation and validation, not original circuit-board design.
 
 ## Technical focus
 - Analog sensor acquisition and relative light-intensity comparisons
@@ -13,6 +13,10 @@ Independent development of tracking firmware using the KEYESTUDIO DIY solar trac
 - Incremental servo position updates and position constraints
 - Deadband-based control to reduce unnecessary movement near balance
 - Embedded firmware development and planned hardware validation
+
+## Development record — December 14–15, 2026
+
+[Read the complete development log, Revision 01](DEVELOPMENT_LOG.md) — handwritten lesson notes, timing calculations, component interfaces, solar charging concept, retrospective technical corrections, independent control-design exercises and pending validation. Lessons 1–10 were reviewed; practical bench results are not yet verified.
 
 ## Development progress — December 15, 2026
 The design exercises completed to date explored comparing opposing light readings, separating the two control axes, incrementing or decrementing servo position according to the direction of the imbalance, and constraining a conceptual horizontal position to 0–180 degrees.
