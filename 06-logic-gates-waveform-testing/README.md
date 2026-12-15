@@ -1,5 +1,7 @@
 # Logic Gates and Digital Waveform Testing
 
+> **Portfolio documentation: Kairos C. Jamerson | © 2026 in original contributions.** All rights reserved in my original contributions; collaborator and third-party rights are unaffected. See the [portfolio ownership notice](../README.md).
+
 **Academic group laboratory work | EE 2449 — Digital Logic Laboratory | Cal State LA | September 28, 2023**
 
 ## Objective

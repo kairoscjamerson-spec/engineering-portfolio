@@ -1,5 +1,7 @@
 # BCD and Excess-3 Code Conversion
 
+> **Portfolio documentation: Kairos C. Jamerson | © 2026 in original contributions.** All rights reserved in my original contributions; collaborator and third-party rights are unaffected. See the [portfolio ownership notice](../README.md).
+
 **Academic laboratory work | EE 2449 — Digital Logic Laboratory | Cal State LA | November 8, 2023**
 
 ## Objective

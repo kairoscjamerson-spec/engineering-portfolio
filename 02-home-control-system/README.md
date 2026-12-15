@@ -1,5 +1,7 @@
 # Home Control System
 
+> **Portfolio documentation: Kairos C. Jamerson | © 2026 in original contributions.** All rights reserved in my original contributions; collaborator and third-party rights are unaffected. See the [portfolio ownership notice](../README.md).
+
 **Academic laboratory project | Cal State LA | March 26, 2025**
 
 ## Objective

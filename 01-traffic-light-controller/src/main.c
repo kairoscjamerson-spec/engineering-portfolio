@@ -1,3 +1,11 @@
+/*
+ * Engineering portfolio: Kairos C. Jamerson
+ * © 2025–2026 Kairos C. Jamerson — original contributions only.
+ * All rights reserved in original contributions; course starter code,
+ * third-party material and any collaborators retain their respective rights.
+ * Published for portfolio review; see the repository README for details.
+ */
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>

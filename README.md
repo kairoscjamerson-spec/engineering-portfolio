@@ -1,5 +1,8 @@
 # Kairos C. Jamerson | Engineering Portfolio
 
+> **© 2023–2026 Kairos C. Jamerson — all rights reserved in my original contributions.**  
+> Published for engineering portfolio review. Please do not reproduce, redistribute, or present my original work as your own without permission, except as permitted by applicable law or existing license/platform terms. Academic collaborators, course materials, commercial kit designs and other third-party material retain their respective ownership.
+
 Electrical engineering coursework, embedded systems, electronics assembly and hardware troubleshooting.
 
 This portfolio documents selected academic projects completed at California State University, Los Angeles, and will grow to include independent electronics builds. My interests include embedded firmware, hardware validation, digital electronics and control systems.
@@ -35,6 +38,8 @@ Each case study identifies its academic scope, documented work, and relevant lim
 ## Academic project photographs
 
 ![Original circuit photographs from four 2025 academic projects](academic-project-gallery.jpg)
+
+*Portfolio photographic documentation — Kairos C. Jamerson; academic project scope as described above.*
 
 ## Technical foundation
 

@@ -1,5 +1,7 @@
 # AC Circuit Analysis and Experimental Verification
 
+> **Portfolio documentation: Kairos C. Jamerson | © 2026 in original contributions.** All rights reserved in my original contributions; collaborator and third-party rights are unaffected. See the [portfolio ownership notice](../README.md).
+
 **Author:** Kairos Jamerson  
 **Original experiment:** March 19, 2025  
 **Technical revision:** December 13, 2026
@@ -13,6 +15,8 @@ Investigate AC waveforms, frequency, RMS voltage and component reactance using a
 
 ## Experimental results
 ![Inductive and capacitive reactance versus frequency](reactance_serif.png)
+
+*Portfolio technical documentation: Kairos C. Jamerson.*
 
 ## Technical findings
 - Frequency measurements differed from nominal settings by 4.31–7.41%.

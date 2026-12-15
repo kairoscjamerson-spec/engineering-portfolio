@@ -1,5 +1,7 @@
 # Dual-Axis Solar Tracker — Embedded Control Development
 
+> **Portfolio documentation: Kairos C. Jamerson | © 2026 in original contributions.** All rights reserved in my original contributions; collaborator and third-party rights are unaffected. See the [portfolio ownership notice](../README.md).
+
 **Status:** In development | **Development log:** December 15, 2026
 
 ## Overview
