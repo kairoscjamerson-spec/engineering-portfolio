@@ -5,7 +5,7 @@
 **Academic laboratory project | Cal State LA | March 5, 2025**
 
 ## Objective
-Build a microcontroller-controlled LED prototype that simulates traffic signals for a two-direction intersection.
+The goal of this lab was to build a microcontroller-controlled LED prototype for a two-direction intersection.
 
 ## Implementation
 - Programmed North–South and East–West signal sequences in embedded C.
@@ -13,10 +13,10 @@ Build a microcontroller-controlled LED prototype that simulates traffic signals 
 - Implemented timed transitions, including a blinking yellow phase.
 
 ## Testing and troubleshooting
-The original lab report documents both directional cycles. Timing accuracy and LED wiring issues were addressed through testing and adjustments.
+My original lab report documents both directional cycles, including testing and adjustments for timing accuracy and LED wiring.
 
 ## Result
-Successfully demonstrated the programmed traffic signal sequences on a laboratory prototype. Each direction used a documented 10-second green interval and 3-second steady yellow interval followed by two blinks.
+The lab demonstration showed the programmed traffic signal sequences working on the prototype. Each direction used a documented 10-second green interval and 3-second steady yellow interval followed by two blinks.
 
 **Skills:** Embedded C, GPIO, circuit assembly, timing control, functional testing and debugging.
 
@@ -25,11 +25,11 @@ Successfully demonstrated the programmed traffic signal sequences on a laborator
 ## Firmware revision — December 13, 2026
 - Corrected four comments describing active-low red LED polarity.
 - Preserved executable logic, GPIO configuration and software delays.
-- Original hardware demonstration dates to the 2025 laboratory; no new compilation or hardware testing has been performed.
+- The hardware demonstration took place in the 2025 lab. I have not run a new compilation or bench test.
 
 The application targets the TM4C1294NCPDT and uses course-provided starter material. This is a partial source release: the device header, MyDefines.h, TrafficLED.h and associated function implementations are required to build it and are not included in this release.
 
-Future improvement: evaluate hardware-timer-based delays and verify timing on the bench.
+Next, I'd like to replace the software delays with hardware-timer-based timing and verify the intervals on the bench.
 
 ### Supporting source review
-The original TrafficLED.c and TrafficLED.h were reviewed against the application sequence. Each direction has a nominal 10-second green, 3-second steady yellow, two 500 ms on/off yellow blinks, and a 1-second all-red interval. The nominal complete cycle is 32 seconds. No functional changes were identified as necessary in the supporting functions during static review. Supporting files remain unpublished pending confirmation of redistribution permissions.
+The December source review compared the original `TrafficLED.c` and `TrafficLED.h` with the application sequence. Each direction has a nominal 10-second green, 3-second steady yellow, two 500 ms on/off yellow blinks, and a 1-second all-red interval. The nominal complete cycle is 32 seconds. No functional changes were identified as necessary in the supporting functions during static review. Supporting files remain unpublished pending confirmation of redistribution permissions.

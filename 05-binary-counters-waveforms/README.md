@@ -5,7 +5,7 @@
 **Academic laboratory work | EE 2449 — Digital Logic Laboratory | Cal State LA | September 13, 2023**
 
 ## Objective
-Investigate binary counting and the relationship between digital output states and clock-driven electrical waveforms.
+I worked with a binary counter to study how clock signals change digital output states.
 
 ## Laboratory implementation
 - Assembled a breadboard circuit using a 7493 four-bit ripple counter, LEDs and resistors.
@@ -13,12 +13,12 @@ Investigate binary counting and the relationship between digital output states a
 - Connected counter outputs to an oscilloscope to inspect the binary pattern at a higher clock rate.
 
 ## Test method and evidence
-The lab procedure specified a 1 kHz square-wave clock and two-channel comparisons between the QD output and other counter signals. The original report documents a QD/QC comparison; the other requested channel comparisons were not captured.
+The lab procedure specified a 1 kHz square-wave clock and two-channel comparisons between the QD output and other counter signals. My original report includes a QD/QC comparison but does not contain the other requested channel comparisons.
 
-The observed waveforms illustrate how counter output states represent binary counting. The documented capture is evidence of introductory digital signal measurement, not a complete timing characterization of the device.
+The waveform comparison illustrates binary counting. I do not have enough recorded measurements to characterize the timing of the entire device.
 
 ## Skills demonstrated
 Breadboard wiring, digital counters, clock signals, oscilloscope connections, binary representation and functional observation.
 
 ## Scope
-Academic laboratory exercise. Summary based on my September 2023 report; no new measurements are claimed. Original waveform screenshots are not yet included in this portfolio.
+This summary comes from my September 2023 lab report. I have not taken new measurements or added the original waveform screenshots yet.

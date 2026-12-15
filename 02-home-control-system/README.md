@@ -5,7 +5,7 @@
 **Academic laboratory project | Cal State LA | March 26, 2025**
 
 ## Objective
-Use a Tiva TM4C microcontroller to simulate basic home automation through switches, LEDs and a buzzer.
+In this lab, I worked with a Tiva TM4C microcontroller to simulate basic home automation using switches, LEDs and a buzzer.
 
 ## Implementation
 - Implemented a doorbell that sounds while its pushbutton is held.
@@ -14,16 +14,16 @@ Use a Tiva TM4C microcontroller to simulate basic home automation through switch
 - Organized the firmware into separate control functions called from a continuous polling loop.
 
 ## Testing and troubleshooting
-Verified the doorbell response, room-light toggling and stairwell-light toggling from either switch. Used edge detection and state tracking with a nominal 20 ms polling interval; debounce effectiveness has not been independently verified.
+The lab results document the doorbell response, room-light toggling and stairwell-light toggling from either switch. The firmware uses edge detection and state tracking with a nominal 20 ms polling interval. I still need to verify how effectively this handles switch bounce.
 
 ## Result
-Demonstrated functional doorbell, room-light and dual-switch stairwell control. The report identifies power efficiency and switch synchronization as possible improvements.
+The prototype demonstrated doorbell, room-light and dual-switch stairwell control. My original report identifies power efficiency and switch synchronization as possible improvements.
 
 **Skills:** Embedded C, GPIO, input polling, edge detection, state tracking and functional testing.
 
 **Scope:** Educational low-voltage prototype, not a residential electrical installation. This summary is adapted from my 2025 lab report. [Original hardware photographs](../academic-project-gallery.jpg) are available in the project gallery. Reviewed application source: [`src/main.c`](src/main.c).
 
 ## Firmware revision — December 13, 2026
-Corrected the LED1 pin comment to PD1. Executable logic is preserved. Static review identified a discrepancy between the documented active-high buzzer and the output level in the pressed branch, and between the room-light falling-edge comment and the raw GPIO transition (low to high). Verify these against the original wiring before changing behavior. No new compilation or hardware testing was performed.
+Corrected the LED1 pin comment to PD1. Executable logic is preserved. Static review identified a discrepancy between the documented active-high buzzer and the output level in the pressed branch, and between the room-light falling-edge comment and the raw GPIO transition (low to high). I need to check both against the original wiring before changing the logic. I have not run a new compilation or hardware test.
 
 Target: TM4C1294NCPDT. Course-provided starter material and external headers (TM4C1294NCPDT.h and MyDefines.h) are required; this is not a standalone build package.

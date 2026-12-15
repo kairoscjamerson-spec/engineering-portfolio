@@ -3,9 +3,15 @@
 > **© 2023–2026 Kairos C. Jamerson — all rights reserved in my original contributions.**  
 > Published for engineering portfolio review. Please do not reproduce, redistribute, or present my original work as your own without permission, except as permitted by applicable law or existing license/platform terms. Academic collaborators, course materials, commercial kit designs and other third-party material retain their respective ownership.
 
-Electrical engineering coursework, embedded systems, electronics assembly and hardware troubleshooting.
+I'm working toward a career in embedded systems engineering. My background includes electrical engineering coursework at California State University, Los Angeles, and hands-on electronics projects that I work on outside of school.
 
-This portfolio documents selected academic projects completed at California State University, Los Angeles, and will grow to include independent electronics builds. My interests include embedded firmware, hardware validation, digital electronics and control systems.
+I want to get better at both sides of embedded systems: writing firmware and understanding what is actually happening on the hardware. This portfolio includes my earlier lab work, independent builds and current development projects.
+
+## What I'm working on now
+
+[Dual-Axis Solar Tracker — Embedded Control Development](12-dual-axis-solar-tracker/)
+
+I'm using a commercial Arduino-based kit to develop my own tracking logic. My current focus is comparing light-sensor readings, controlling two servo axes independently and deciding when the tracker should move or stay still. The controller is still in development; hardware validation is pending.
 
 ## Selected academic projects
 
@@ -27,7 +33,7 @@ This portfolio documents selected academic projects completed at California Stat
 | [Combinational Logic Circuit Design](07-combinational-logic/) | Karnaugh maps, Boolean simplification, NAND/NOR designs |
 | [BCD and Excess-3 Code Conversion](08-bcd-excess3-conversion/) | Digital encoding, logic design, truth tables |
 
-Each case study identifies its academic scope, documented work, and relevant limitations. The additional digital electronics entries are drawn from 2023 laboratory reports; no new hardware measurements are claimed.
+These digital electronics projects come from my 2023 lab reports. The results are from the original coursework, not new bench tests.
 
 ### AC circuits and instrumentation
 
@@ -58,9 +64,11 @@ Transportation Workforce Institute / Los Angeles Trade-Technical College; Hayden
 
 - [Digital Clock — PCB Assembly](10-digital-clock-assembly/) — surface-mount and through-hole soldering, commercial kit assembly.
 - [FM Radio Receiver — Electronics Assembly](11-fm-radio-receiver/) — LCD, LED indicators, antenna and completed hardware integration.
-- 7-in-1 electronic game kit — documentation pending.
+- 7-in-1 electronic game kit — documentation planned.
 - [Dual-Axis Solar Tracker — Embedded Control Development](12-dual-axis-solar-tracker/) — independent control firmware and hardware validation in development.
 
 ## About this portfolio
 
-Academic projects are identified as laboratory prototypes. Project summaries are based on my original lab reports; source code, photographs and supporting documents will be added where appropriate and permitted. Group laboratory work is identified where documented. The portfolio is updated as additional projects and evidence are reviewed.
+I use my original lab reports, photographs and source files to document these projects. For group labs, I distinguish the group's work from my own contributions wherever the records allow. For commercial kits, I describe what I assembled or developed rather than claiming the manufacturer's design as mine.
+
+As I continue building and testing, I'll add results, revisions and supporting evidence. I also keep original results separate from later technical reviews.

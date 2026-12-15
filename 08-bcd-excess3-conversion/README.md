@@ -5,7 +5,7 @@
 **Academic laboratory work | EE 2449 — Digital Logic Laboratory | Cal State LA | November 8, 2023**
 
 ## Objective
-Study conversion between binary-coded decimal (BCD) and Excess-3 using combinational logic.
+In this lab, I studied how combinational logic converts between binary-coded decimal (BCD) and Excess-3.
 
 ## Laboratory implementation
 - Used Karnaugh maps to reduce logic expressions for the conversion circuits.
@@ -23,10 +23,10 @@ For valid decimal digits, Excess-3 represents the digit plus three as a four-bit
 | 9 | 1001 | 1100 |
 
 ## Results and limitations
-The original report documents the design and conversion exercise. A complete independently verified hardware test dataset is not included in this summary.
+My original report documents the conversion circuit designs. I do not have a complete verified set of hardware test results to publish here.
 
 ## Skills demonstrated
 Digital encoding, Karnaugh maps, Boolean logic, combinational circuit design and truth-table analysis.
 
 ## Scope
-Academic laboratory exercise. No new hardware testing is claimed, and original course materials are not reproduced.
+This summary covers the original lab. I have not performed new hardware tests or included the original course materials.

@@ -5,7 +5,7 @@
 **Academic laboratory project | Cal State LA | April 21, 2025**
 
 ## Objective
-Interface a 4×4 matrix keypad and a 16×2 character LCD with a TI Tiva LaunchPad.
+In this lab, I worked with a 4×4 matrix keypad and a 16×2 character LCD connected to a TI Tiva LaunchPad.
 
 ## Implementation
 - Scanned keypad rows and columns through GPIO.
@@ -17,11 +17,11 @@ Interface a 4×4 matrix keypad and a 16×2 character LCD with a TI Tiva LaunchPa
 Resolved initial keypad debouncing problems through state tracking and addressed LCD timing synchronization with delays.
 
 ## Result
-Demonstrated keypad decoding, real-time numeric display and special-key responses.
+The lab demonstration showed keypad decoding, real-time numeric display and the special-key responses.
 
 **Skills:** Embedded C, GPIO, matrix scanning, LCD interfacing, lookup tables, input handling and hardware/software debugging.
 
 **Scope:** Educational laboratory prototype. This summary is adapted from my 2025 lab report. [Original hardware photographs](../academic-project-gallery.jpg) are available in the project gallery. Full source code is not currently published.
 
 ## Firmware review — December 13, 2026
-Reviewed the application source and corrected the pin assignment documentation. The four keypad columns use active-low inputs with internal pull-ups; rows are driven low individually during scanning. The application suppresses repeated held keys and uses a uint16_t numerical accumulator, which can wrap when input exceeds 65,535. Multi-key behavior and timing remain unverified. No executable changes or new hardware tests were performed. Source depends on course-provided MyDefines.h and ez1294.h and the device header.
+Reviewed the application source and corrected the pin assignment documentation. The four keypad columns use active-low inputs with internal pull-ups; rows are driven low individually during scanning. The application suppresses repeated held keys and uses a uint16_t numerical accumulator, which can wrap when input exceeds 65,535. Multi-key behavior and timing remain unverified. The review did not change the executable code. I have not run new hardware tests. Source depends on course-provided MyDefines.h and ez1294.h and the device header.

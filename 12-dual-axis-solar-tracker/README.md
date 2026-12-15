@@ -5,7 +5,7 @@
 **Status:** In development | **Development log:** December 15, 2026
 
 ## Overview
-Independent development of tracking firmware using the KEYESTUDIO KS0530 DIY solar tracking kit as a hardware platform. The objective is to use four light-sensor inputs and two servo motors to orient the tracker toward stronger illumination. This is a commercial hardware kit; the independent work concerns the control logic and its eventual implementation and validation, not original circuit-board design.
+I'm using the KEYESTUDIO KS0530 solar tracking kit to develop my own control firmware. My goal is to use four light sensors and two servos to orient the panel toward stronger illumination. I'm working out the logic before implementing and testing it on the hardware. The kit provides the hardware; I'm not claiming its PCB design as my own.
 
 ## Technical focus
 - Analog sensor acquisition and relative light-intensity comparisons
@@ -16,17 +16,17 @@ Independent development of tracking firmware using the KEYESTUDIO KS0530 DIY sol
 
 ## Development record — December 14–15, 2026
 
-[Read the complete development log, Revision 02](DEVELOPMENT_LOG.md) — handwritten lesson notes, timing calculations, component interfaces, solar charging concept, retrospective technical corrections, independent control-design exercises and pending validation. Lessons 1–10 were reviewed; practical bench results are not yet verified.
+[Read my development log, Revision 03](DEVELOPMENT_LOG.md) — handwritten lesson notes, timing calculations, component interfaces, solar charging concept, retrospective technical corrections, independent control-design exercises and pending validation. I've reviewed lessons 1–10 and have not yet verified the integrated system on the bench.
 
 ## Development progress — December 15, 2026
-The design exercises completed to date explored comparing opposing light readings, separating the two control axes, incrementing or decrementing servo position according to the direction of the imbalance, and constraining a conceptual horizontal position to 0–180 degrees.
+So far, I've worked through how to compare opposing light readings, control each axis independently and adjust the stored servo position based on the difference. I've also considered 0–180 degrees as provisional horizontal bounds.
 
-An earlier four-corner sensor model was used to reason about sums of opposing sensor groups. The kit's recorded sensor arrangement is instead left/right/front/back; the firmware should use the actual sensor arrangement rather than assume the earlier model applies directly.
+I initially used a four-corner sensor model to work through the comparison logic. The kit's recorded sensor arrangement is left/right/front/back, so I need to use that arrangement when implementing the firmware.
 
-The next design exercise is adding a tolerance (deadband) to prevent small differences in readings from repeatedly triggering movement. A threshold of 20 ADC counts is an initial candidate, not a calibrated value.
+I'm now working on a deadband so the servos don't constantly move in response to small differences. I'm considering 20 ADC counts as a starting threshold, but I haven't calibrated it yet.
 
 ## Recorded hardware interface
-The following assignments were recorded during the kit review. They have not yet been independently verified on the assembled hardware.
+I recorded these assignments while reviewing the kit. I still need to verify them on the assembled hardware.
 
 | Device | Arduino pin | Initial position |
 | --- | --- | --- |
@@ -47,4 +47,4 @@ Actual direction of travel, safe mechanical limits, sensor polarity and appropri
 - Record observations, faults, corrections and repeatable test results.
 
 ## Evidence and limitations
-This entry documents design reasoning in progress. No complete firmware, successful tracking demonstration, measured performance, or completed hardware validation is claimed at this stage. Source code and test evidence will be added after review.
+The project is still at the control-design stage. I have not completed the firmware or demonstrated integrated tracking, and I don't have measured performance data yet. I'll add my source code and test results as development continues.

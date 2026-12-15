@@ -3,13 +3,13 @@
 > **Portfolio documentation: Kairos C. Jamerson | © 2026 in original contributions.** All rights reserved in original contributions; manufacturer documentation, course examples, commercial kit designs and other third-party material retain their respective rights. See the [portfolio ownership notice](../README.md).
 
 **Notebook started:** December 14, 2026  
-**Log revision:** 02 — December 15, 2026  
+**Log revision:** 03 — December 15, 2026  
 **Platform:** KEYESTUDIO KS0530 Arduino solar tracking kit  
-**Status:** Foundational lesson review and independent control-design exercises in progress
+**Status:** Foundational lesson review and control algorithm development
 
 ## Purpose and evidence
 
-This log documents my engineering notebook entries from December 14, my subsequent control-design exercises, and a technical review of my initial reasoning. I recorded predictions, explanations, questions, calculations and a conceptual power-system sketch. These entries document my study and design development, not verified bench-test results. I am using the manufacturer-provided lessons as a foundation for developing and validating my own tracking logic rather than reproducing the supplied final program. I have not yet completed the firmware, confirmed hardware measurements, or demonstrated integrated tracking.
+I'm documenting how I develop the tracker, from my first component exercises to the control logic and eventual hardware tests. This entry covers December 14–15 and includes a technical review of my initial notes. I recorded predictions, explanations, questions, calculations and a conceptual power-system sketch. These entries document my study and design development, not verified bench-test results. I am using the manufacturer-provided lessons as a foundation for developing and validating my own tracking logic rather than reproducing the supplied final program. I have not yet completed the firmware, confirmed hardware measurements, or demonstrated integrated tracking.
 
 ## December 14 — Foundational experiments and lesson review
 
@@ -115,9 +115,9 @@ Direction convention, sensor polarity, actual wiring and safe mechanical bounds 
 
 ### Current development stage — deadband decision logic
 
-I am evaluating a preliminary tolerance of 20 ADC counts. My next design task is to determine whether each input pair should increase, decrease or hold a conceptual horizontal servo position of 90°. Movement is considered only when the absolute difference exceeds 20; I still need to verify the correct physical movement direction.
+I am evaluating a preliminary tolerance of 20 ADC counts. East and west below are conceptual opposing directions, not verified pin labels. My next design task is to determine whether each input pair should increase, decrease or hold a conceptual horizontal servo position of 90°. Movement is considered only when the absolute difference exceeds 20; I still need to verify the correct physical movement direction.
 
-| Case | East reading | West reading | Design decision |
+| Case | East reading (conceptual) | West reading (conceptual) | Design decision |
 | --- | ---: | ---: | --- |
 | A | 510 | 500 | Pending |
 | B | 540 | 500 | Pending |
@@ -128,7 +128,7 @@ These cases are pending analysis. The numbers are hypothetical inputs, not measu
 
 ## Technical review and design revisions
 
-The following retrospective technical review distinguishes my initial assumptions from the corrected explanations. I will revisit these concepts through independent reasoning and hardware validation.
+These are the parts of my initial notes that needed clarification. The review records the technical corrections; I still need to apply and verify them as I continue building.
 
 | My initial idea or uncertainty | Technical clarification |
 | --- | --- |
@@ -143,7 +143,7 @@ The following retrospective technical review distinguishes my initial assumption
 
 ## Validation plan and evidence status
 
-- [ ] Complete the deadband reasoning exercise and explain decisions independently.
+- [ ] Define the deadband logic and verify its expected decisions with sample inputs.
 - [ ] Write and review sensor acquisition and axis-control logic.
 - [ ] Confirm actual sensor arrangement, polarity and ADC behavior under controlled light.
 - [ ] Verify each servo independently and record safe physical travel limits.
