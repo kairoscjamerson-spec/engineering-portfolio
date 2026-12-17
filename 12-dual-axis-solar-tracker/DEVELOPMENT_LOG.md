@@ -3,13 +3,13 @@
 > **Portfolio documentation: Kairos C. Jamerson | © 2026 in original contributions.** All rights reserved in original contributions; manufacturer documentation, course examples, commercial kit designs and other third-party material retain their respective rights. See the [portfolio ownership notice](../README.md).
 
 **Notebook started:** December 14, 2026  
-**Log revision:** 03 — December 15, 2026  
+**Log revision:** 04 — December 16, 2026  
 **Platform:** KEYESTUDIO KS0530 Arduino solar tracking kit  
-**Status:** Foundational lesson review and control algorithm development
+**Status:** Control design and first independent firmware integration attempt
 
 ## Purpose and evidence
 
-I'm documenting how I develop the tracker, from my first component exercises to the control logic and eventual hardware tests. This entry covers December 14–15 and includes a technical review of my initial notes. I recorded predictions, explanations, questions, calculations and a conceptual power-system sketch. These entries document my study and design development, not verified bench-test results. I am using the manufacturer-provided lessons as a foundation for developing and validating my own tracking logic rather than reproducing the supplied final program. I have not yet completed the firmware, confirmed hardware measurements, or demonstrated integrated tracking.
+I'm documenting how I develop the tracker, from my first component exercises to the control logic and eventual hardware tests. This log covers December 14–16 and includes a technical review of my initial notes. I recorded predictions, explanations, questions, calculations and a conceptual power-system sketch. These entries document my study and design development, not verified bench-test results. I am using the manufacturer-provided lessons as a foundation for developing and validating my own tracking logic rather than reproducing the supplied final program. I have not yet completed the firmware, confirmed hardware measurements, or demonstrated integrated tracking.
 
 ## December 14 — Foundational experiments and lesson review
 
@@ -126,6 +126,27 @@ I am evaluating a preliminary tolerance of 20 ADC counts. East and west below ar
 
 These cases are pending analysis. The numbers are hypothetical inputs, not measured ADC values.
 
+## December 16 — Control logic and initial firmware integration
+
+I continued developing the controller with guided review, writing my own initial firmware draft rather than copying a complete solution. I established signed errors `xError = rightSide - leftSide` and `yError = frontSide - backSide`, a provisional deadband of 20 ADC counts, and one-degree position updates. I considered X limits of 0–180° and Y limits of 0–90°. These are provisional command limits, not verified safe mechanical travel. The physical direction associated with each sign still needs bench verification.
+
+For the conceptual east-minus-west exercise from December 15, the expected mathematical decisions at a starting position of 90° are:
+
+| Case | Signed difference | Expected command |
+| --- | ---: | --- |
+| A | +10 | Hold at 90° |
+| B | +40 | Increment to 91° if within bounds |
+| C | -40 | Decrement to 89° if within bounds |
+| D | +20 | Hold at 90° |
+
+The rule uses strict comparisons: move only above +20 or below -20, so equality at either threshold holds. At a position limit, the corresponding outward step is blocked before the increment or decrement. These are hypothetical decisions, not measured results.
+
+### Firmware draft R01 — static review
+
+My first integration attempt was incomplete and has not been compiled. The guided review identified sensor reads at global scope, errors calculated only inside setup, an unclosed setup block, repeated loop definitions, position variables reset inside loop, missing Servo declarations/library, and incomplete actuator commands. I corrected the six pin declarations in the draft and worked through why persistent position state belongs outside repeated initialization, and why sensor acquisition must repeat in loop. I have not yet finished integrating these corrections.
+
+Next checkpoint: revise the global declarations independently, then complete setup and one loop, compile, record actual compiler feedback, and test the hardware in stages. AI assistance is used for explanations, review and documentation; the first independent draft and subsequent implementation exercises are my own work. No new bench measurements or compile results are claimed.
+
 ## Technical review and design revisions
 
 These are the parts of my initial notes that needed clarification. The review records the technical corrections; I still need to apply and verify them as I continue building.
@@ -143,7 +164,7 @@ These are the parts of my initial notes that needed clarification. The review re
 
 ## Validation plan and evidence status
 
-- [ ] Define the deadband logic and verify its expected decisions with sample inputs.
+- [x] Define the provisional deadband logic and work through expected decisions with hypothetical inputs (December 16; not hardware validation).
 - [ ] Write and review sensor acquisition and axis-control logic.
 - [ ] Confirm actual sensor arrangement, polarity and ADC behavior under controlled light.
 - [ ] Verify each servo independently and record safe physical travel limits.
@@ -155,10 +176,10 @@ These are the parts of my initial notes that needed clarification. The review re
 
 ## References and attribution
 
-- Primary evidence: My handwritten Project 001 engineering notebook, entries dated December 14, 2026, and my December 15 control-design exercises. I retain the original notebook photographs privately; this entry summarizes them.
+- Primary evidence: My handwritten Project 001 engineering notebook, entries dated December 14, 2026, and my December 15–16 control-design and firmware exercises. I retain the original notebook photographs privately; this entry summarizes them.
 - [KEYESTUDIO KS0530 official lesson index](https://docs.keyestudio.com/projects/KS0530/en/latest/index.html) — component lesson context and identification of DHT11/BH1750.
 - [Lesson 9: Servo motor](https://docs.keyestudio.com/projects/KS0530/en/latest/lessons/16_Lesson_9_Servo_Motor.html) — nominal pulse control reference.
 - [Lesson 10: Charging principle](https://docs.keyestudio.com/projects/KS0530/en/latest/lessons/17_Lesson_10_Charging_Principle.html) — kit power-system reference and limitations.
 - Technical corrections in this entry are review notes; manufacturer sample code is not republished.
 
-**Next milestone:** Complete my deadband decision logic, then proceed to firmware implementation and hardware validation.
+**Next milestone:** Complete global declarations, then integrate setup and loop independently before compilation and staged hardware validation.
