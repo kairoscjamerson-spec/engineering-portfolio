@@ -19,10 +19,10 @@ STC15W408AS microcontroller, four-digit seven-segment display, red and blue peri
 4. Installed the numerical display and remaining components.
 5. Fitted the acrylic enclosure and stand.
 
-I soldered the components myself, including the surface-mount microcontroller. The clock worked after assembly. I did not record quantitative performance measurements.
+I soldered the components during assembly. The clock worked after assembly. I need to reconfirm whether the surface-mount microcontroller was installed by me or supplied pre-mounted before claiming surface-mount soldering experience. I did not record quantitative performance measurements.
 
 ## Skills demonstrated
-Surface-mount and through-hole soldering, component identification, polarity awareness, PCB assembly and mechanical integration.
+Through-hole soldering, component identification, polarity awareness, PCB assembly and mechanical integration.
 
 ## Scope
 I assembled a commercial kit; I did not design its PCB or firmware.
