@@ -11,7 +11,7 @@ I want to get better at both sides of embedded systems: writing firmware and und
 
 [Dual-Axis Solar Tracker — Embedded Control Development](12-dual-axis-solar-tracker/)
 
-I'm using a commercial Arduino-based kit to develop my own tracking logic. My current focus is comparing light-sensor readings, controlling two servo axes independently and deciding when the tracker should move or stay still. The controller is still in development; hardware validation is pending.
+I'm using a commercial Arduino-based kit to develop my own tracking logic. My current focus is comparing light-sensor readings, controlling two servo axes independently and deciding when the tracker should move or stay still. My initial firmware draft is under review; compilation and hardware validation are pending. [Development log](12-dual-axis-solar-tracker/DEVELOPMENT_LOG.md).
 
 ## Selected academic projects
 
@@ -21,7 +21,7 @@ I'm using a commercial Arduino-based kit to develop my own tracking logic. My cu
 | --- | --- |
 | [Street Traffic Light Controller](01-traffic-light-controller/) | Embedded C, GPIO, timing and control logic |
 | [Home Control System](02-home-control-system/) | Switch inputs, polling, edge detection and lighting control |
-| [Seven-Segment Display and Counter](03-seven-segment-display/) | Bitmasks, lookup tables, display interfacing and debouncing |
+| [Seven-Segment Display and Counter](03-seven-segment-display/) | Bitmasks, lookup tables, edge detection and documented 0–F hardware demonstration |
 | [Matrix Keypad and LCD Interface](04-matrix-keypad-lcd/) | Matrix scanning, character LCD and input state tracking |
 
 ### Digital electronics and waveform testing
@@ -62,7 +62,7 @@ Transportation Workforce Institute / Los Angeles Trade-Technical College; Hayden
 
 ## Independent projects
 
-- [Digital Clock — PCB Assembly](10-digital-clock-assembly/) — surface-mount and through-hole soldering, commercial kit assembly.
+- [Digital Clock — PCB Assembly](10-digital-clock-assembly/) — through-hole soldering and commercial kit assembly.
 - [FM Radio Receiver — Electronics Assembly](11-fm-radio-receiver/) — LCD, LED indicators, antenna and completed hardware integration.
 - 7-in-1 electronic game kit — documentation planned.
 - [Dual-Axis Solar Tracker — Embedded Control Development](12-dual-axis-solar-tracker/) — independent control firmware and hardware validation in development.
